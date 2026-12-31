@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-# Actualiza la URL con tu enlace real de Cloudflare Pages o dominio propio:
-Sitemap: https://etherscode.com/sitemap.xml
+Sitemap: https://ethers-code-web.ethan-gm21.workers.dev/sitemap.xml
