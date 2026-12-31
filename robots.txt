@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+# Actualiza la URL con tu enlace real de Cloudflare Pages o dominio propio:
+Sitemap: https://etherscode.com/sitemap.xml

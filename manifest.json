@@ -1,0 +1,21 @@
+{
+  "name": "Ethers Code",
+  "short_name": "Ethers Code",
+  "description": "Estudio independiente de ingeniería de software offline-first. Creadores de Master Collector.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111318",
+  "theme_color": "#111318",
+  "icons": [
+    {
+      "src": "/apple-touch-icon-180x180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    }
+  ]
+}

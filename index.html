@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ethers Code — Estudio Independiente de Ingeniería de Software</title>
+  <meta name="description" content="Ethers Code diseña herramientas gratuitas y aplicaciones offline-first con rigor de ingeniería industrial. Creadores de Master Collector.">
+  <meta name="theme-color" content="#111318">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ethers Code — Ingeniería de software para sistemas que perduran">
+  <meta property="og:description" content="Software gratuito, arquitectura offline-first y privacidad verificable. Creadores de Master Collector.">
+  <meta property="og:image" content="/og-image-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-light: #F8FAFC; --surface: #FFFFFF; --bg-dark: #111318; --bg-dark-elev: #181C24;
+      --alum: #7D8590; --ink: #111318; --ink-muted: #475569; --line: #E2E8F0; --line-dark: #252B37;
+      --blue: #006BB6; --blue-bright: #2B92E4; --red: #D9141E;
+      --font-head: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --max-w: 1220px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { background: var(--bg-light); color: var(--ink); font-family: var(--font-body); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+    .mono { font-family: var(--font-mono); }
+    header { position: sticky; top: 0; z-index: 100; background: rgba(248, 250, 252, 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; height: 74px; gap: 24px; }
+    .brand-link { display: flex; align-items: center; text-decoration: none; }
+    .brand-link .brand-logo-svg { height: 34px; width: auto; display: block; }
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+    .nav-links a { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; color: var(--ink-muted); transition: color 0.15s ease; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; background: var(--bg-dark); color: var(--bg-light) !important; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--bg-dark); transition: background 0.15s ease, border-color 0.15s ease; }
+    .nav-cta:hover { background: var(--blue); border-color: var(--blue); }
+    .mobile-toggle { display: none; background: transparent; border: 1px solid var(--line); padding: 8px 12px; font-family: var(--font-mono); font-size: 0.75rem; cursor: pointer; }
+    .hero { position: relative; padding: 84px 0 92px; border-bottom: 1px solid var(--line); background-image: linear-gradient(to right, rgba(125,133,144,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(125,133,144,0.08) 1px, transparent 1px); background-size: 64px 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 48px; align-items: center; }
+    .sys-tag { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--alum); margin-bottom: 24px; padding: 6px 12px; background: var(--surface); border: 1px solid var(--line); }
+    .sys-dot { width: 8px; height: 8px; background: var(--red); display: inline-block; }
+    h1 { font-family: var(--font-head); font-size: clamp(2.4rem, 4.8vw, 3.85rem); font-weight: 700; line-height: 1.06; letter-spacing: -0.03em; color: var(--ink); margin-bottom: 24px; }
+    h1 .accent-blue { color: var(--blue); }
+    .hero-lead { font-size: 1.12rem; color: var(--ink-muted); max-width: 600px; margin-bottom: 36px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; background: var(--bg-dark); color: var(--bg-light); text-decoration: none; font-family: var(--font-mono); font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; border-left: 4px solid var(--red); transition: transform 0.15s ease, background 0.15s ease; }
+    .btn-primary:hover { background: #1E2430; transform: translateY(-1px); }
+    .btn-secondary { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; background: var(--surface); color: var(--ink); text-decoration: none; font-family: var(--font-mono); font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid var(--line); transition: border-color 0.15s ease, color 0.15s ease; }
+    .btn-secondary:hover { border-color: var(--blue); color: var(--blue); }
+    .spec-panel { background: var(--bg-dark); color: var(--bg-light); padding: 28px; border-top: 4px solid var(--red); position: relative; box-shadow: 0 24px 48px rgba(17, 19, 24, 0.12); }
+    .spec-panel::after { content: ""; position: absolute; top: -4px; right: 0; width: 38%; height: 4px; background: var(--blue); }
+    .spec-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--line-dark); font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; color: var(--alum); }
+    .spec-row { display: flex; justify-content: space-between; align-items: baseline; padding: 11px 0; border-bottom: 1px solid rgba(125,133,144,0.16); font-size: 0.86rem; gap: 12px; }
+    .spec-row:last-of-type { border-bottom: none; }
+    .spec-k { font-family: var(--font-mono); font-size: 0.74rem; color: var(--alum); text-transform: uppercase; }
+    .spec-v { font-family: var(--font-mono); font-size: 0.82rem; color: var(--bg-light); text-align: right; }
+    .spec-v.ok { color: var(--blue-bright); }
+    .spec-diagram { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line-dark); }
+    section { padding: 88px 0; border-bottom: 1px solid var(--line); }
+    .sec-kicker { font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+    .sec-kicker::before { content: ""; width: 20px; height: 2px; background: var(--red); }
+    h2 { font-family: var(--font-head); font-size: clamp(1.85rem, 3vw, 2.55rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; margin-bottom: 16px; }
+    .sec-intro { color: var(--ink-muted); max-width: 680px; margin-bottom: 48px; font-size: 1.02rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .card { background: var(--surface); border: 1px solid var(--line); padding: 28px; display: flex; flex-direction: column; gap: 12px; transition: border-color 0.15s ease; }
+    .card:hover { border-color: var(--blue); }
+    .card-num { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; color: var(--blue); display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+    .card h3 { font-family: var(--font-head); font-size: 1.2rem; font-weight: 600; }
+    .card p { font-size: 0.94rem; color: var(--ink-muted); }
+    .dark-band { background: var(--bg-dark); color: var(--bg-light); border-bottom: 1px solid var(--line-dark); }
+    .dark-band .sec-intro { color: #94A3B8; }
+    .product-grid { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 24px; }
+    .mc-panel { background: var(--bg-dark-elev); border: 1px solid var(--line-dark); border-top: 3px solid var(--red); padding: 36px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+    .side-panel { background: var(--bg-dark-elev); border: 1px solid var(--line-dark); border-top: 3px solid var(--blue); padding: 36px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+    .pill { display: inline-block; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; border: 1px solid var(--line-dark); color: var(--blue-bright); margin-bottom: 14px; }
+    .pill.red { color: #F87171; border-color: rgba(217,20,30,0.45); }
+    .mc-title { font-family: var(--font-head); font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .mc-desc { color: #CBD5E1; font-size: 0.98rem; }
+    .spec-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 8px; }
+    .spec-item { padding: 14px; background: rgba(17,19,24,0.65); border: 1px solid var(--line-dark); }
+    .spec-item strong { display: block; font-family: var(--font-mono); font-size: 0.74rem; color: var(--blue-bright); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+    .spec-item span { font-size: 0.88rem; color: #CBD5E1; }
+    .split-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+    .manifesto-list { list-style: none; border-top: 1px solid var(--line); }
+    .manifesto-list li { display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+    .manifesto-list .idx { font-family: var(--font-mono); color: var(--red); font-weight: 600; font-size: 0.82rem; padding-top: 2px; }
+    .contact-box { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--blue); padding: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
+    .email-display { font-family: var(--font-mono); font-size: clamp(1rem, 2vw, 1.35rem); font-weight: 600; color: var(--ink); }
+    .copy-btn { padding: 12px 20px; background: var(--bg-dark); color: var(--bg-light); border: none; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: background 0.15s ease; }
+    .copy-btn:hover { background: var(--blue); }
+    footer { background: var(--bg-dark); color: var(--alum); padding: 52px 0 36px; }
+    .footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; padding-bottom: 28px; border-bottom: 1px solid var(--line-dark); }
+    .footer-top .brand-logo-svg { height: 30px; width: auto; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .footer-links button { background: none; border: none; color: #CBD5E1; font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; }
+    .footer-links button:hover { color: var(--blue-bright); text-decoration: underline; }
+    .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 22px; font-family: var(--font-mono); font-size: 0.75rem; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(17,19,24,0.72); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 24px; z-index: 200; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: var(--surface); color: var(--ink); width: 100%; max-width: 720px; max-height: 85vh; overflow-y: auto; border-top: 4px solid var(--red); padding: 32px; box-shadow: 0 24px 64px rgba(0,0,0,0.35); }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
+    .modal-head h3 { font-family: var(--font-head); font-size: 1.35rem; }
+    .modal-close { background: var(--bg-light); border: 1px solid var(--line); padding: 6px 12px; font-family: var(--font-mono); font-size: 0.78rem; cursor: pointer; }
+    .modal-body h4 { font-family: var(--font-head); font-size: 1rem; margin: 18px 0 6px; color: var(--blue); }
+    .modal-body p { font-size: 0.92rem; color: var(--ink-muted); margin-bottom: 10px; }
+    @media (max-width: 960px) {
+      .hero-grid, .grid-3, .product-grid, .split-2 { grid-template-columns: 1fr; }
+      .spec-list { grid-template-columns: 1fr; }
+      .nav-links { display: none; position: absolute; top: 74px; left: 0; right: 0; background: var(--surface); flex-direction: column; padding: 20px 24px; border-bottom: 1px solid var(--line); align-items: flex-start; }
+      .nav-links.open { display: flex; }
+      .mobile-toggle { display: inline-block; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav-bar">
+    <a href="#inicio" class="brand-link" aria-label="Ethers Code Inicio"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 300" class="brand-logo-svg" role="img" aria-label="ETHERS CODE">
+  <defs>
+    
+        <linearGradient id="metalGradL" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#48505C"/>
+          <stop offset="46%" stop-color="#6E7785"/>
+          <stop offset="54%" stop-color="#363D48"/>
+          <stop offset="100%" stop-color="#535C6A"/>
+        </linearGradient>
+        <linearGradient id="blueGradL" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#0080D8"/>
+          <stop offset="50%" stop-color="#006BB6"/>
+          <stop offset="100%" stop-color="#004C85"/>
+        </linearGradient>
+        
+    <linearGradient id="redGradL" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#EC1C26"/>
+      <stop offset="100%" stop-color="#B80F18"/>
+    </linearGradient>
+  </defs>
+  
+  <g id="ethers-wordmark">
+    <path d="M86 96 H164 V114 H104 V130 H86 Z" fill="url(#metalGradL)"/>
+    <path d="M86 170 H104 V186 H164 V204 H86 Z" fill="url(#metalGradL)"/>
+    <rect x="86" y="141" width="68" height="18" fill="url(#redGradL)"/>
+    <path d="M182 96 H262 V114 H231 V204 H213 V114 H182 Z" fill="url(#metalGradL)"/>
+    <path d="M280 96 H298 V141 H340 V96 H358 V204 H340 V159 H298 V204 H280 Z" fill="url(#metalGradL)"/>
+    <path d="M380 96 H454 V114 H398 V141 H446 V159 H398 V186 H454 V204 H380 Z" fill="url(#metalGradL)"/>
+    <path d="M476 96 H528 C547 96 558 107 558 126 C558 142 548 153 532 156 L560 204 H539 L513 158 H494 V204 H476 Z M494 113 V141 H526 C535 141 540 135 540 127 C540 118 535 113 526 113 Z" fill="url(#metalGradL)"/>
+    <path d="M582 183 C592 189 605 191 618 191 C632 191 640 185 640 175 C640 166 633 161 616 157 L604 154 C584 149 575 139 575 123 C575 105 591 93 616 93 C632 93 644 97 654 104 L646 120 C637 114 627 110 616 110 C602 110 594 115 594 123 C594 131 601 135 617 139 L629 142 C649 147 658 157 658 174 C658 195 642 207 617 207 C599 207 584 202 574 194 Z" fill="url(#metalGradL)"/>
+  </g>
+  <g id="divider-blade">
+    <rect x="694" y="64" width="12" height="172" rx="1.5" fill="#7D8590" opacity="0.92"/>
+    <rect x="698.5" y="96" width="3" height="108" fill="url(#redGradL)"/>
+    <rect x="698.5" y="74" width="3" height="10" fill="#111318" opacity="0.45"/>
+    <rect x="698.5" y="216" width="3" height="10" fill="#111318" opacity="0.45"/>
+  </g>
+  <g id="code-wordmark">
+    <path d="M828 194 C818 202 805 207 791 207 C762 207 744 185 744 150 C744 115 762 93 792 93 C806 93 818 97 827 105 L819 121 C811 115 802 111 792 111 C774 111 763 125 763 150 C763 175 774 189 792 189 C803 189 812 185 820 179 Z" fill="url(#blueGradL)"/>
+    <path d="M895 93 C925 93 944 115 944 150 C944 185 925 207 895 207 C865 207 846 185 846 150 C846 115 865 93 895 93 Z M895 111 C876 111 865 125 865 150 C865 175 876 189 895 189 C914 189 925 175 925 150 C925 125 914 111 895 111 Z" fill="url(#blueGradL)"/>
+    <path d="M966 96 H1008 C1039 96 1056 117 1056 150 C1056 183 1039 204 1008 204 H966 Z M985 114 V186 H1007 C1027 186 1037 173 1037 150 C1037 127 1027 114 1007 114 Z" fill="url(#blueGradL)"/>
+    <path d="M1078 96 H1154 V114 H1097 V141 H1145 V159 H1097 V186 H1154 V204 H1078 Z" fill="url(#blueGradL)"/>
+  </g>
+</svg></a>
+    <button class="mobile-toggle" id="menuBtn" aria-expanded="false" aria-controls="navLinks">MENÚ</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#ingenieria">Ingeniería</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#manifiesto">Manifiesto</a></li>
+      <li><a href="#contacto" class="nav-cta">Contacto</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="sys-tag"><span class="sys-dot"></span>ESTUDIO INDEPENDIENTE DE INGENIERÍA &bull; EST. 2023</div>
+        <h1>Ingeniería de software para sistemas que <span class="accent-blue">perduran</span>.</h1>
+        <p class="hero-lead">
+          Construimos aplicaciones gratuitas y herramientas digitales de arquitectura <strong>offline-first</strong>. Sin telemetría invasiva, sin anuncios y con el rigor técnico de la ingeniería industrial.
+        </p>
+        <div class="hero-actions">
+          <a href="#proyectos" class="btn-primary">Ver Master Collector &rarr;</a>
+          <a href="#manifiesto" class="btn-secondary">Manifiesto Técnico</a>
+        </div>
+      </div>
+
+      <aside class="spec-panel" aria-label="Especificaciones del Estudio">
+        <div class="spec-header">
+          <span>EC-SYS // ESPECIFICACIÓN DEL ESTUDIO</span>
+          <span>REV 1.1</span>
+        </div>
+        <div class="spec-row"><span class="spec-k">Arquitectura Base</span><span class="spec-v ok">100% Offline-First</span></div>
+        <div class="spec-row"><span class="spec-k">Proyecto Insignia</span><span class="spec-v">Master Collector</span></div>
+        <div class="spec-row"><span class="spec-k">Modelo Actual</span><span class="spec-v ok">100% Gratuito / 0 Anuncios</span></div>
+        <div class="spec-row"><span class="spec-k">Recolección de Datos</span><span class="spec-v ok">Cero / Local-Only</span></div>
+        <div class="spec-row"><span class="spec-k">Sede Operativa</span><span class="spec-v">Veracruz, México</span></div>
+        <div class="spec-diagram">
+          <svg viewBox="0 0 360 66" width="100%" height="66" aria-hidden="true">
+            <rect x="1" y="1" width="104" height="44" fill="#111318" stroke="#2B92E4" stroke-width="1"/>
+            <text x="53" y="20" fill="#7D8590" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">LOCAL DB</text>
+            <text x="53" y="34" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">SQLITE FTS5</text>
+            <line x1="105" y1="23" x2="128" y2="23" stroke="#D9141E" stroke-width="1.5"/>
+            <rect x="128" y="1" width="104" height="44" fill="#111318" stroke="#7D8590" stroke-width="1"/>
+            <text x="180" y="20" fill="#7D8590" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">CORE ENGINE</text>
+            <text x="180" y="34" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">ETHERS CODE</text>
+            <line x1="232" y1="23" x2="255" y2="23" stroke="#2B92E4" stroke-width="1.5"/>
+            <rect x="255" y="1" width="104" height="44" fill="#111318" stroke="#2B92E4" stroke-width="1"/>
+            <text x="307" y="20" fill="#7D8590" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">EXPORTACIÓN</text>
+            <text x="307" y="34" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">OPEN FORMAT</text>
+            <text x="180" y="61" fill="#7D8590" font-family="JetBrains Mono, monospace" font-size="7.5" text-anchor="middle">QA GATE 15-PT VERIFIED  •  NO CLOUD LOCK-IN</text>
+          </svg>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="ingenieria">
+    <div class="container">
+      <div class="sec-kicker">01 // Estándar de Ingeniería</div>
+      <h2>Software diseñado con disciplina estructural</h2>
+      <p class="sec-intro">
+        Rechazamos las aplicaciones infladas, lentas y dependientes de servidores perpetuos. Cada sistema firmado por Ethers Code obedece a tres directivas técnicas.
+      </p>
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-num"><span>01</span><span>SOBERANÍA</span></div>
+          <h3>Arquitectura Offline-First</h3>
+          <p>El dispositivo es la fuente primaria de verdad. Tus catálogos y registros operan al 100% sin conexión a internet y con exportación abierta bajo tu control.</p>
+        </article>
+        <article class="card">
+          <div class="card-num"><span>02</span><span>PRECISIÓN</span></div>
+          <h3>Rendimiento Sin Ruido</h3>
+          <p>Arranque instantáneo, cero banners publicitarios, cero SDKs de rastreo ocultos y controles de calidad verificados bajo nuestro QA Gate de 15 puntos.</p>
+        </article>
+        <article class="card">
+          <div class="card-num"><span>03</span><span>LONGEVIDAD</span></div>
+          <h3>Estética Funcional</h3>
+          <p>Interfaces derivadas de instrumentación técnica y arquitectura industrial: alto contraste, tipografía legible y consistencia visual pensada para perdurar.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="proyectos" class="dark-band">
+    <div class="container">
+      <div class="sec-kicker">02 // Portafolio Activo</div>
+      <h2>Herramientas construidas para durar</h2>
+      <p class="sec-intro">
+        Desarrollamos proyectos de software independiente centrados en resolver problemas reales de organización y rendimiento técnico.
+      </p>
+      <div class="product-grid">
+        <article class="mc-panel">
+          <div>
+            <span class="pill red">PROYECTO INSIGNIA // EN DESARROLLO</span>
+            <h3 class="mc-title">Master Collector</h3>
+            <p class="mc-desc">
+              Aplicación gratuita de catalogación, organización y control de inventario para coleccionistas exigentes. Diseñada para reemplazar hojas de cálculo frágiles y plataformas que encierran tus datos tras suscripciones o publicidad invasiva.
+            </p>
+          </div>
+          <div class="spec-list">
+            <div class="spec-item"><strong>Motor Local</strong><span>Búsqueda y filtrado instantáneo 100% offline.</span></div>
+            <div class="spec-item"><strong>Privacidad Real</strong><span>Cero recolección de inventario ni anuncios.</span></div>
+            <div class="spec-item"><strong>Respaldo Portable</strong><span>Exportación directa bajo control del propietario.</span></div>
+            <div class="spec-item"><strong>Acceso Gratuito</strong><span>Enfoque 100% técnico y comunitario en fase v1.0.</span></div>
+          </div>
+        </article>
+
+        <article class="side-panel">
+          <div>
+            <span class="pill">INGENIERÍA &amp; FUTURO</span>
+            <h3 class="mc-title" style="font-size:1.55rem;">Próximos Desarrollos</h3>
+            <p class="mc-desc" style="font-size:0.94rem;">
+              Además de Master Collector, Ethers Code funciona como taller de ingeniería aplicada para experimentar con bases de datos locales, interfaces de alta densidad y futuras utilidades técnicas.
+            </p>
+          </div>
+          <div class="spec-item">
+            <strong>Enfoque Técnico</strong>
+            <span>Almacenamiento local resiliente • UI industrial de alto contraste • Sistemas sin dependencia de la nube.</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="manifiesto">
+    <div class="container split-2">
+      <div>
+        <div class="sec-kicker">03 // Origen y Cultura</div>
+        <h2>Nacido para devolver el control al usuario</h2>
+        <p style="color:var(--ink-muted); margin-bottom:16px;">
+          Iniciado en 2023 en Veracruz, México, <strong>Ethers Code</strong> surge como un estudio independiente de ingeniería orientado a construir software limpio frente a una industria saturada de aplicaciones lentas y modelos invasivos.
+        </p>
+        <p style="color:var(--ink-muted);">
+          <em>"Ethers"</em> alude a la estructura silenciosa que sostiene sistemas complejos; <em>"Code"</em> ancla esa visión a la disciplina verificable de la ingeniería. No vendemos promesas ni humo: construimos herramientas precisas que responden cuando las necesitas.
+        </p>
+      </div>
+      <div>
+        <div class="sec-kicker">Manifiesto de Ingeniería</div>
+        <ol class="manifesto-list">
+          <li><span class="idx">01</span><span>Arranca rápido o rediseña.</span></li>
+          <li><span class="idx">02</span><span>Funciona sin conexión a internet por defecto.</span></li>
+          <li><span class="idx">03</span><span>Cero telemetría invasiva, cero venta de datos.</span></li>
+          <li><span class="idx">04</span><span>Ningún lanzamiento sale sin aprobar el QA Gate completo.</span></li>
+          <li><span class="idx">05</span><span>El usuario siempre puede exportar su información en formatos abiertos.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" style="border-bottom:none;">
+    <div class="container">
+      <div class="sec-kicker">04 // Contacto Directo</div>
+      <h2>Soporte, retroalimentación y colaboraciones</h2>
+      <p class="sec-intro">
+        Comunicación directa con el equipo de ingeniería. Sin formularios interminables ni bots intermedios.
+      </p>
+      <div class="contact-box">
+        <div>
+          <div class="mono" style="font-size:0.74rem; color:var(--alum); letter-spacing:0.1em; margin-bottom:6px;">CANAL OFICIAL</div>
+          <div class="email-display" id="corpEmail">ethers.codecompany@gmail.com</div>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <button class="copy-btn" id="copyEmailBtn" type="button">Copiar Correo</button>
+          <a href="mailto:ethers.codecompany@gmail.com?subject=%5BETHERS%20CODE%5D%20Contacto" class="btn-secondary" style="padding:12px 20px;">Abrir Correo &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 300" class="brand-logo-svg" role="img" aria-label="ETHERS CODE">
+  <defs>
+    
+        <linearGradient id="metalGradD" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#F8FAFC"/>
+          <stop offset="46%" stop-color="#CBD5E1"/>
+          <stop offset="54%" stop-color="#94A3B8"/>
+          <stop offset="100%" stop-color="#E2E8F0"/>
+        </linearGradient>
+        <linearGradient id="blueGradD" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#3CA7F5"/>
+          <stop offset="50%" stop-color="#0077CC"/>
+          <stop offset="100%" stop-color="#005391"/>
+        </linearGradient>
+        
+    <linearGradient id="redGradD" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#EC1C26"/>
+      <stop offset="100%" stop-color="#B80F18"/>
+    </linearGradient>
+  </defs>
+  
+  <g id="ethers-wordmark">
+    <path d="M86 96 H164 V114 H104 V130 H86 Z" fill="url(#metalGradD)"/>
+    <path d="M86 170 H104 V186 H164 V204 H86 Z" fill="url(#metalGradD)"/>
+    <rect x="86" y="141" width="68" height="18" fill="url(#redGradD)"/>
+    <path d="M182 96 H262 V114 H231 V204 H213 V114 H182 Z" fill="url(#metalGradD)"/>
+    <path d="M280 96 H298 V141 H340 V96 H358 V204 H340 V159 H298 V204 H280 Z" fill="url(#metalGradD)"/>
+    <path d="M380 96 H454 V114 H398 V141 H446 V159 H398 V186 H454 V204 H380 Z" fill="url(#metalGradD)"/>
+    <path d="M476 96 H528 C547 96 558 107 558 126 C558 142 548 153 532 156 L560 204 H539 L513 158 H494 V204 H476 Z M494 113 V141 H526 C535 141 540 135 540 127 C540 118 535 113 526 113 Z" fill="url(#metalGradD)"/>
+    <path d="M582 183 C592 189 605 191 618 191 C632 191 640 185 640 175 C640 166 633 161 616 157 L604 154 C584 149 575 139 575 123 C575 105 591 93 616 93 C632 93 644 97 654 104 L646 120 C637 114 627 110 616 110 C602 110 594 115 594 123 C594 131 601 135 617 139 L629 142 C649 147 658 157 658 174 C658 195 642 207 617 207 C599 207 584 202 574 194 Z" fill="url(#metalGradD)"/>
+  </g>
+  <g id="divider-blade">
+    <rect x="694" y="64" width="12" height="172" rx="1.5" fill="#94A3B8" opacity="0.92"/>
+    <rect x="698.5" y="96" width="3" height="108" fill="url(#redGradD)"/>
+    <rect x="698.5" y="74" width="3" height="10" fill="#111318" opacity="0.45"/>
+    <rect x="698.5" y="216" width="3" height="10" fill="#111318" opacity="0.45"/>
+  </g>
+  <g id="code-wordmark">
+    <path d="M828 194 C818 202 805 207 791 207 C762 207 744 185 744 150 C744 115 762 93 792 93 C806 93 818 97 827 105 L819 121 C811 115 802 111 792 111 C774 111 763 125 763 150 C763 175 774 189 792 189 C803 189 812 185 820 179 Z" fill="url(#blueGradD)"/>
+    <path d="M895 93 C925 93 944 115 944 150 C944 185 925 207 895 207 C865 207 846 185 846 150 C846 115 865 93 895 93 Z M895 111 C876 111 865 125 865 150 C865 175 876 189 895 189 C914 189 925 175 925 150 C925 125 914 111 895 111 Z" fill="url(#blueGradD)"/>
+    <path d="M966 96 H1008 C1039 96 1056 117 1056 150 C1056 183 1039 204 1008 204 H966 Z M985 114 V186 H1007 C1027 186 1037 173 1037 150 C1037 127 1027 114 1007 114 Z" fill="url(#blueGradD)"/>
+    <path d="M1078 96 H1154 V114 H1097 V141 H1145 V159 H1097 V186 H1154 V204 H1078 Z" fill="url(#blueGradD)"/>
+  </g>
+</svg></div>
+      <div class="footer-links">
+        <button type="button" data-modal="privacyModal">Política de Privacidad</button>
+        <button type="button" data-modal="termsModal">Términos de Uso</button>
+        <button type="button" data-modal="ipModal">Propiedad Intelectual</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Ethers Code. Todos los derechos reservados.</span>
+      <span>VERACRUZ, MÉXICO &bull; CLOUDFLARE PAGES READY</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="privacyTitle">Política de Privacidad (Modelo Offline-First)</h3>
+      <button class="modal-close" type="button" data-close>CERRAR [ESC]</button>
+    </div>
+    <div class="modal-body">
+      <p class="mono" style="font-size:0.78rem;">EC-LEG-001 Rev 1.1 &bull; Diciembre 2026 &bull; Responsable: Ethers Code</p>
+      <h4>1. Cero Recolección en Aplicaciones Offline-First</h4>
+      <p>Las aplicaciones desarrolladas por Ethers Code, incluyendo Master Collector, son gratuitas y operan bajo arquitectura local (offline-first). Todos los catálogos, notas, imágenes y respaldos permanecen exclusivamente en el dispositivo del usuario. Ethers Code no recopila, almacena en servidores propios, vende ni comparte datos personales o contenido de colecciones.</p>
+      <h4>2. Sitio Web Estático e Infraestructura</h4>
+      <p>Este sitio no emplea cookies publicitarias ni rastreadores de terceros. El proveedor de alojamiento (Cloudflare Pages) puede procesar registros técnicos transitorios de red estrictamente necesarios para seguridad y entrega del sitio.</p>
+      <h4>3. Comunicaciones de Soporte y Derechos ARCO</h4>
+      <p>Los mensajes enviados voluntariamente a ethers.codecompany@gmail.com se utilizan únicamente para atender soporte técnico o consultas. Para ejercer derechos ARCO sobre dichos correos, escribe a ethers.codecompany@gmail.com.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="termsTitle">Términos y Condiciones de Uso</h3>
+      <button class="modal-close" type="button" data-close>CERRAR [ESC]</button>
+    </div>
+    <div class="modal-body">
+      <p class="mono" style="font-size:0.78rem;">EC-LEG-001 Rev 1.1 &bull; Diciembre 2026</p>
+      <h4>1. Licencia de Software Gratuito</h4>
+      <p>Ethers Code otorga una licencia personal, gratuita, limitada, no exclusiva e intransferible para utilizar sus aplicaciones conforme a su finalidad legítima. Queda prohibida la redistribución comercial no autorizada o la alteración de los avisos de marca.</p>
+      <h4>2. Custodia de Respaldos Locales</h4>
+      <p>Debido a nuestra política estricta de privacidad local, Ethers Code no almacena copias de tus bases de datos en la nube. El usuario es responsable de exportar y resguardar periódicamente sus respaldos locales.</p>
+      <h4>3. Limitación de Responsabilidad</h4>
+      <p>El software y este sitio se proporcionan "tal cual" dentro de los límites permitidos por la legislación vigente en los Estados Unidos Mexicanos.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="ipModal" role="dialog" aria-modal="true" aria-labelledby="ipTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="ipTitle">Aviso de Propiedad Intelectual y Licencias</h3>
+      <button class="modal-close" type="button" data-close>CERRAR [ESC]</button>
+    </div>
+    <div class="modal-body">
+      <p>&copy; 2026 Ethers Code. El nombre <strong>Ethers Code</strong>, el proyecto <strong>Master Collector</strong>, sus logotipos, código fuente y diseños de interfaz son propiedad de Ethers Code.</p>
+      <h4>Atribuciones Open Source</h4>
+      <p>Tipografías licenciadas bajo SIL Open Font License (OFL): Space Grotesk, Inter y JetBrains Mono.</p>
+      <h4>Descargo de Marcas de Terceros</h4>
+      <p>Master Collector es una herramienta independiente de catalogación y no está afiliada ni patrocinada por los fabricantes o titulares de las marcas de artículos registrados por sus usuarios.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => { const open = navLinks.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', String(open)); });
+  const copyBtn = document.getElementById('copyEmailBtn');
+  copyBtn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('ethers.codecompany@gmail.com'); copyBtn.textContent = 'Copiado ✓'; setTimeout(() => copyBtn.textContent = 'Copiar Correo', 2200); }
+    catch { copyBtn.textContent = 'ethers.codecompany@gmail.com'; }
+  });
+  document.querySelectorAll('[data-modal]').forEach(btn => btn.addEventListener('click', () => { const el = document.getElementById(btn.dataset.modal); if (el) el.classList.add('open'); }));
+  const closeModals = () => document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+  document.querySelectorAll('[data-close]').forEach(btn => btn.addEventListener('click', closeModals));
+  document.querySelectorAll('.modal-backdrop').forEach(m => m.addEventListener('click', e => { if (e.target === m) closeModals(); }));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModals(); });
+</script>
+</body>
+</html>

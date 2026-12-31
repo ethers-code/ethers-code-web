@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Ethers Code Emblem">
+  <defs><linearGradient id="mGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#F1F5F9"/><stop offset="50%" stop-color="#CBD5E1"/><stop offset="100%" stop-color="#94A3B8"/></linearGradient><linearGradient id="bGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#38A3F1"/><stop offset="100%" stop-color="#005FA3"/></linearGradient><linearGradient id="rGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#EE1D27"/><stop offset="100%" stop-color="#B80F18"/></linearGradient></defs>
+  <rect width="512" height="512" rx="0" fill="#111318"/><rect x="16" y="16" width="480" height="480" fill="none" stroke="#232834" stroke-width="2"/>
+  <path d="M118 112 H330 V160 H166 V202 H118 Z" fill="url(#mGrad)"/>
+  <path d="M118 310 H166 V352 H330 V400 H118 Z" fill="url(#mGrad)"/>
+  <rect x="118" y="232" width="186" height="48" fill="url(#rGrad)"/>
+  <rect x="358" y="112" width="36" height="288" fill="url(#bGrad)"/>
+</svg>
